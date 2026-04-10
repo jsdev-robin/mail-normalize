@@ -1,9 +1,7 @@
-export function normalizeEmail(email: string): string | null {
-  if (!email) return null;
-
+export function normalizeEmail(email: string): string {
   const trimmed = email.trim().toLowerCase();
   const parts = trimmed.split('@');
-  if (parts.length !== 2) return null;
+  if (parts.length !== 2) return '';
 
   let [local, domain] = parts;
   domain = domain.toLowerCase();
@@ -23,7 +21,7 @@ export function normalizeEmail(email: string): string | null {
   }
 
   const emailRegex = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
-  if (!emailRegex.test(`${local}@${domain}`)) return null;
+  if (!emailRegex.test(`${local}@${domain}`)) return '';
 
   return `${local}@${domain}`;
 }

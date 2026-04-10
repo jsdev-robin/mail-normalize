@@ -16,17 +16,25 @@ yarn add mail-normalize
 ## Usage
 
 ```typescript
-import { normalizeEmail } from 'mail-normalize';
+normalizeEmail('  User+Newsletter@GoogleMail.COM  ');
+// → "user@gmail.com"
 
-const email1 = normalizeEmail('John.Doe+test@gmail.com');
-// Returns: 'johndoe@gmail.com'
+normalizeEmail('j.o.h.n@gmail.com');
+// → "john@gmail.com"
 
-const email2 = normalizeEmail('  Alice@Outlook.com  ');
-// Returns: 'alice@hotmail.com'
+normalizeEmail('me-spam@yahoo.com');
+// → "me@yahoo.com"
 
-const email3 = normalizeEmail('user@custom-domain.com');
-// Returns: 'user@custom-domain.com'
+normalizeEmail('alice+promo@outlook.com');
+// → "alice@outlook.com"
 
-const email4 = normalizeEmail('invalid-email');
-// Returns: null
+normalizeEmail('invalid@@example.com');
+// → null
+
+normalizeEmail('user@xn--n3h.com');
+// → "user@☃.com"  (IDN decode)
+
+// Opt out of alias stripping when you need the original tag
+normalizeEmail('me+tag@gmail.com', { removeAliases: false });
+// → "me@gmail.com"  (dots still removed, alias kept)
 ```
